@@ -1,0 +1,39 @@
+# ─── Agent 容器部署 ────────────────────────────────────────
+# 支持独立 LLM 模式（推荐）和 Dify 代理模式
+#
+# 独立模式启动:
+#   docker compose up -d
+#
+# Dify 代理模式:
+#   需先部署 Dify，然后设置 AGENT_MODE=dify
+
+version: '3.8'
+
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dify-agent
+    ports:
+      - "8000:8000"
+    environment:
+      # 运行模式
+      - AGENT_MODE=${AGENT_MODE:-llm}
+      # LLM 配置（独立模式）
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - LLM_API_KEY=${LLM_API_KEY:-sk-your-api-key-here}
+      - LLM_BASE_URL=${LLM_BASE_URL:-https://api.openai.com/v1}
+      - LLM_MODEL=${LLM_MODEL:-gpt-4o-mini}
+      # Dify 配置（代理模式）
+      - DIFY_API_BASE_URL=${DIFY_API_BASE_URL:-http://host.docker.internal:5001}
+      - DIFY_API_KEY=${DIFY_API_KEY:-app-xxxxxxxxxxxxxxxxxxxxxxxx}
+      # Agent 配置
+      - AGENT_NAME=${AGENT_NAME:-智能助手}
+      - AGENT_DESCRIPTION=${AGENT_DESCRIPTION:-多功能智能助手}
+      - HOST=0.0.0.0
+      - PORT=8000
+      - DEBUG=false
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

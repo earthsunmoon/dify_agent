@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dify Agent — 智能助手</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="ri-robot-2-line"></i>
+                    <span>Dify Agent</span>
+                </div>
+                <button class="btn btn-primary btn-new-chat" onclick="newChat()">
+                    <i class="ri-add-line"></i> 新对话
+                </button>
+            </div>
+            <div class="conversation-list" id="conversationList">
+                <!-- 动态填充 -->
+            </div>
+            <div class="sidebar-footer">
+                <div class="tool-list" id="toolList">
+                    <div class="tool-section-title">可用工具</div>
+                    <!-- 动态填充 -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主聊天区域 -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <button class="btn btn-icon sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="ri-menu-line"></i>
+                </button>
+                <h1 class="chat-title" id="chatTitle">智能助手</h1>
+                <div class="chat-header-actions">
+                    <button class="btn btn-icon" onclick="clearChat()" title="清空对话">
+                        <i class="ri-delete-bin-line"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="messages-container" id="messagesContainer">
+                <div class="welcome-message" id="welcomeMessage">
+                    <div class="welcome-icon">
+                        <i class="ri-robot-2-line"></i>
+                    </div>
+                    <h2>你好，我是 Dify Agent</h2>
+                    <p>一个基于 Dify 的多功能智能助手<br>可以回答问题、搜索信息、执行计算等</p>
+                    <div class="quick-actions">
+                        <button class="quick-action-btn" onclick="sendQuick('帮我搜索最新AI新闻')">
+                            <i class="ri-search-line"></i> 搜索信息
+                        </button>
+                        <button class="quick-action-btn" onclick="sendQuick('计算 12345 * 67890')">
+                            <i class="ri-calculator-line"></i> 数学计算
+                        </button>
+                        <button class="quick-action-btn" onclick="sendQuick('现在几点了？')">
+                            <i class="ri-time-line"></i> 获取时间
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <div class="input-container">
+                    <textarea
+                        id="messageInput"
+                        placeholder="输入消息..."
+                        rows="1"
+                        onkeydown="handleKeyDown(event)"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                    <button class="btn btn-send" onclick="sendMessage()" id="sendBtn">
+                        <i class="ri-send-plane-fill"></i>
+                    </button>
+                </div>
+                <p class="input-hint">按 Enter 发送，Shift + Enter 换行</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
